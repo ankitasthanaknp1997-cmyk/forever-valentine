@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Valentine</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .hearts span {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .box {
+        background: white;
+        padding: 25px;
+        border-radius: 18px;
+        text-align: center;
+        width: 90%;
+        max-width: 360px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        z-index: 10;
+    }
+
+    h2 {
+        color: #ff3366;
+    }
+
+    p {
+        color: #555;
+        font-size: 15px;
+    }
+
+    button {
+        padding: 12px 26px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yes {
+        background: #ff3366;
+        color: white;
+    }
+
+    #no {
+        background: #6c757d;
+        color: white;
+        position: absolute;
+    }
+
+    .share-btn {
+        background: #25D366;
+        color: white;
+    }
+
+    .confetti {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: red;
+        animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10px) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="box" id="card">
+    <h2>Richa ❤️</h2>
+    <p>Will you be my</p>
+    <h2>Forever Valentine? 💍</h2>
+
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 🙄</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("card");
+    const hearts = document.querySelector(".hearts");
+
+    // Floating hearts
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("span");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        hearts.appendChild(heart);
+    }
+
+    function moveNo() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    yesBtn.onclick = () => {
+        card.innerHTML = `
+            <h2>YAYYYY ❤️🥰</h2>
+            <p>Richa, you just made this forever 💖</p>
+            <p>Screenshot le lo 😏</p>
+            <button class="share-btn" onclick="shareWhatsApp()">Share on WhatsApp</button>
+        `;
+        startConfetti();
+    };
+
+    function shareWhatsApp() {
+        const text = encodeURIComponent(
+            "I just said YES ❤️🥰\nForever Valentine 💍\nCheck this out 😜👇"
+        );
+        const url = encodeURIComponent(window.location.href);
+        window.open(`https://wa.me/?text=${text}%20${url}`, "_blank");
+    }
+
+    function startConfetti() {
+        for (let i = 0; i < 80; i++) {
+            let confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.background =
+                ["#ff3366","#ffcc00","#00c3ff","#7cff00"][Math.floor(Math.random()*4)];
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            document.body.appendChild(confetti);
+        }
+    }
+</script>
+
+</body>
+</html>
